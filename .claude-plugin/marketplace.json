@@ -10,6 +10,11 @@
       "name": "x",
       "source": "./plugins/x",
       "description": "Devon's personal skills, namespaced under x:."
+    },
+    {
+      "name": "todo-pane",
+      "source": "./plugins/todo-pane",
+      "description": "Shows ~/todo.md in a pane beside the chat."
     }
   ]
 }
