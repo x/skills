@@ -1,1 +1,1 @@
-{ "name": "todo-pane", "version": "0.2.0", "description": "Shows ~/todo.md in a pane beside the chat", "license": "MIT" }
+{ "name": "todo-pane", "version": "0.2.1", "description": "Shows ~/todo.md in a pane beside the chat", "license": "MIT" }

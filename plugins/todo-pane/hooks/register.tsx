@@ -64,12 +64,20 @@ export const register: Register = on => {
       if (!m) return line.trim() ? <Markdown key={`m${i}`} text={line} /> : <Text key={`b${i}`}> </Text>
       const done = m[2] !== ' '
       const stamp = (m[3] ?? '').match(DONE)?.[0] ?? ''
+      // Hanging indent: `- [ ] ` is its own column, so wrapped lines start under the title.
+      // ponytail: only the `[ ]` toggles now; a Button can't hold a Box, so the wrapping text can't be one
       return (
-        <Button key={`l${i}:${m[3]}`} plain onPress={() => toggle($, i, line)}>
-          <Text dimColor={done}>{`${m[1]}[${done ? 'x' : ' '}] `}</Text>
-          <Text dimColor={done} strikethrough={done}>{(m[3] ?? '').replace(DONE, '')}</Text>
-          <Text dimColor>{stamp}</Text>
-        </Button>
+        <Box key={`l${i}:${m[3]}`} flexDirection="row">
+          <Text dimColor={done}>{m[1]}</Text>
+          <Button key={`t${i}:${m[3]}`} plain dimColor={done} label={`[${done ? 'x' : ' '}]`} onPress={() => toggle($, i, line)} />
+          <Text> </Text>
+          <Box flexShrink={1}>
+            <Text dimColor={done} wrap="wrap">
+              <Text strikethrough={done}>{(m[3] ?? '').replace(DONE, '')}</Text>
+              <Text dimColor>{stamp}</Text>
+            </Text>
+          </Box>
+        </Box>
       )
     })
     return <Box flexDirection="column">{out}</Box>
